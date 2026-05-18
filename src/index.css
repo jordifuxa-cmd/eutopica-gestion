@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+/* Force overflow visible for react-big-calendar to allow tooltips */
+.rbc-event, .rbc-day-slot, .rbc-time-slot, .rbc-event-content, .rbc-row-segment, .rbc-row, .rbc-month-row {
+  overflow: visible !important;
+}
+
+.rbc-day-bg + .rbc-day-bg {
+  border-left: 1px solid #ddd;
+}
+
+/* Custom Calendar Popup */
+.rbc-overlay {
+  background-color: white;
+  border-radius: 0.75rem; /* rounded-xl */
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* shadow-xl */
+  border: 1px solid #f3f4f6; /* gray-100 */
+  padding: 0.5rem;
+  z-index: 50;
+  animation: fadeIn 0.2s ease-out;
+}
+
+@media (prefers-color-scheme: dark) {
+  .rbc-overlay {
+    background-color: #1f2937; /* gray-800 */
+    border-color: #374151; /* gray-700 */
+    color: #e5e7eb; /* gray-200 */
+  }
+}
+
+.rbc-overlay-header {
+  padding: 0.5rem;
+  font-weight: 600;
+  border-bottom: 1px solid #f3f4f6;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem; /* text-sm */
+}
+
+.dark .rbc-overlay-header {
+  border-bottom-color: #374151;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
